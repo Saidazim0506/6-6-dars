@@ -1,0 +1,79 @@
+
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kitob Do'koni</title>
+
+    <!-- MDBootstrap CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.3.0/mdb.min.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-0 border-bottom">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'bookstore:index' %}">📚 Kitob Do'koni</a>
+        <button class="navbar-toggler" type="button" data-mdb-collapse-init data-mdb-target="#navbarContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="navbarContent" class="collapse navbar-collapse">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="{% url 'bookstore:index' %}">Barcha kitoblar</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Content -->
+    <main class="container my-4">
+      <!-- Janrlar -->
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="{% url 'bookstore:index' %}" class="btn {% if not active_genre %}btn-dark{% else %}btn-outline-dark{% endif %} btn-sm">Barchasi</a>
+        {% for g in genres %}
+          <a href="{{ g.get_absolute_url }}" class="btn {% if active_genre and g.id == active_genre.id %}btn-dark{% else %}btn-outline-dark{% endif %} btn-sm">
+            {{ g.name }}
+          </a>
+        {% endfor %}
+      </div>
+
+      <!-- Kitoblar -->
+      <div class="row g-4">
+        {% for b in books %}
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+            <div class="card h-100">
+              {% if b.cover_image %}
+                <img src="{{ b.cover_image.url }}" class="card-img-top" alt="{{ b.title }}">
+              {% else %}
+                <img src="{% static 'bookstore/img/placeholder-book.jpg' %}" class="card-img-top" alt="{{ b.title }}">
+              {% endif %}
+              <div class="card-body">
+                <h6 class="card-title mb-1">{{ b.title }}</h6>
+                <div class="text-muted small mb-2">{{ b.author }} — {{ b.genre.name }}</div>
+                <div class="fw-semibold">{{ b.price|default:"Narx kiritilmagan" }} so'm</div>
+              </div>
+              <div class="card-footer bg-white border-0 pb-3">
+                <a href="{{ b.get_absolute_url }}" class="btn btn-primary btn-sm">Batafsil</a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light border-top py-3 mt-5">
+      <div class="container text-center small">
+        © {{ now|date:"Y" }} Kitob Do'koni
+      </div>
+    </footer>
+
+    <!-- MDB JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.3.0/mdb.umd.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{% static 'bookstore/js/main.js' %}"></script>
+  </body>
+</html>
